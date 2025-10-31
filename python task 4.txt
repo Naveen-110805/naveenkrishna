@@ -1,0 +1,93 @@
+# --------------------------------------------
+# Task 4a: Student Marks Manager (Using List)
+# --------------------------------------------
+
+# 1. Store marks of students in a list
+marks = [78, 92, 65, 88, 90, 56, 73]
+
+# 2. Find the highest and lowest marks
+highest = max(marks)
+lowest = min(marks)
+
+# 3. Calculate the average mark
+average = sum(marks) / len(marks)
+
+# 4. Sort the marks in ascending order
+sorted_marks = sorted(marks)
+
+print("=== Student Marks Manager ===")
+print("Marks:", marks)
+print("Highest Mark:", highest)
+print("Lowest Mark:", lowest)
+print("Average Mark:", round(average, 2))
+print("Sorted Marks (Ascending):", sorted_marks)
+print()  # blank line for readability
+
+
+# --------------------------------------------
+# Task 4b: Employee Records (Using Tuple)
+# --------------------------------------------
+
+# 1. Store records of 5 employees as tuples (ID, Name, Salary)
+employees = [
+    (101, "Alice", 48000),
+    (102, "Bob", 55000),
+    (103, "Charlie", 60000),
+    (104, "David", 47000),
+    (105, "Eva", 52000)
+]
+
+# 2. Display the details of the highest paid employee
+highest_paid = max(employees, key=lambda x: x[2])
+
+# 3. Extract only the employee names into a list
+employee_names = [emp[1] for emp in employees]
+
+# 4. Count how many employees earn more than 50,000
+count_above_50k = len([emp for emp in employees if emp[2] > 50000])
+
+print("=== Employee Records ===")
+print("All Employees:")
+for emp in employees:
+    print(emp)
+print("Highest Paid Employee:", highest_paid)
+print("Employee Names:", employee_names)
+print("Number of Employees earning > 50,000:", count_above_50k)
+print()  # blank line for readability
+
+
+# --------------------------------------------
+# Task 4c: Shopping Cart (Using Dictionary)
+# --------------------------------------------
+
+# 1. Add at least 5 products to the dictionary
+shopping_cart = {
+    "Laptop": 75000,
+    "Mouse": 800,
+    "Keyboard": 1500,
+    "Monitor": 12000,
+    "Headphones": 2500
+}
+
+# 2. Display all products with prices
+print("=== Shopping Cart ===")
+print("Products and Prices:")
+for product, price in shopping_cart.items():
+    print(f"{product}: Rs.{price}")
+
+# 3. Find the total bill amount
+total_bill = sum(shopping_cart.values())
+print("Total Bill Amount: Rs.", total_bill)
+
+# 4. Update the price of one product (e.g., Laptop)
+shopping_cart["Laptop"] = 72000
+print("Updated Laptop Price: Rs.", shopping_cart["Laptop"])
+
+# 5. Remove a product from the cart (e.g., Mouse)
+removed_product = shopping_cart.pop("Mouse")
+print("Removed Product: Mouse (Rs.", removed_product, ")")
+
+# Display updated cart
+print("Updated Shopping Cart:")
+for product, price in shopping_cart.items():
+    print(f"{product}: Rs.{price}")

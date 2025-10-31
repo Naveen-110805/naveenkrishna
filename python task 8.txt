@@ -1,0 +1,60 @@
+import time
+import random
+
+# -------------------------------
+# Fibonacci Number Generator
+# -------------------------------
+def fibonacci_generator(limit):
+    a, b = 0, 1
+    while a <= limit:
+        yield a
+        a, b = b, a + b
+
+# -------------------------------
+# Decorator to Measure Execution Time
+# -------------------------------
+def measure_time(func):
+    def wrapper():
+        start = time.time()
+        func()
+        end = time.time()
+        print(f"\nExecution Time: {end - start:.5f} seconds")
+    return wrapper
+
+# -------------------------------
+# Function to Sort Random Numbers
+# -------------------------------
+@measure_time
+def sort_random_numbers():
+    numbers = [random.randint(1, 1000) for _ in range(100000)]
+    print("Sorting numbers...")
+    numbers.sort()
+    print("Sorting completed!")
+
+# -------------------------------
+# Main Menu
+# -------------------------------
+while True:
+    print("\n========== Python Generators & Decorators ==========")
+    print("1. Generate Fibonacci Numbers (Generator)")
+    print("2. Measure Function Execution Time (Decorator)")
+    print("3. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 1:
+        n = int(input("Enter the limit for Fibonacci sequence: "))
+        print(f"\nFibonacci numbers up to {n}:")
+        for num in fibonacci_generator(n):
+            print(num, end=" ")
+        print()
+    
+    elif choice == 2:
+        sort_random_numbers()
+    
+    elif choice == 3:
+        print("Exiting program. Thank you!")
+        break
+    
+    else:
+        print("Invalid choice! Please try again.")

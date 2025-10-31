@@ -1,0 +1,104 @@
+# -------------------------------
+# Task (a): Student Record Search
+# -------------------------------
+
+def linear_search(roll_numbers, target):
+    for i in range(len(roll_numbers)):
+        if roll_numbers[i] == target:
+            return i  # Return index if found
+    return -1  # Not found
+
+def binary_search(roll_numbers, target):
+    low = 0
+    high = len(roll_numbers) - 1
+
+    while low <= high:
+        mid = (low + high) // 2
+        if roll_numbers[mid] == target:
+            return mid
+        elif roll_numbers[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+
+
+# -------------------------------
+# Task (b): Product Price Sorting
+# -------------------------------
+
+def bubble_sort_asc(prices):
+    n = len(prices)
+    for i in range(n):
+        for j in range(0, n - i - 1):
+            if prices[j] > prices[j + 1]:
+                prices[j], prices[j + 1] = prices[j + 1], prices[j]
+    return prices
+
+
+def selection_sort_desc(prices):
+    n = len(prices)
+    for i in range(n):
+        max_index = i
+        for j in range(i + 1, n):
+            if prices[j] > prices[max_index]:
+                max_index = j
+        prices[i], prices[max_index] = prices[max_index], prices[i]
+    return prices
+
+
+def insertion_sort_asc(prices):
+    for i in range(1, len(prices)):
+        key = prices[i]
+        j = i - 1
+        while j >= 0 and key < prices[j]:
+            prices[j + 1] = prices[j]
+            j -= 1
+        prices[j + 1] = key
+    return prices
+
+
+# -------------------------------
+# Main Program
+# -------------------------------
+
+if _name_ == "_main_":
+    # ----- Part (a): Student Record Search -----
+    print("\n===== Student Record Search =====")
+    roll_numbers = [12, 45, 23, 67, 34, 89, 10]
+    print("Roll numbers:", roll_numbers)
+    
+    target = int(input("Enter roll number to search: "))
+
+    # Linear Search
+    pos = linear_search(roll_numbers, target)
+    if pos != -1:
+        print(f"Linear Search: Roll number {target} found at position {pos + 1}")
+    else:
+        print(f"Linear Search: Roll number {target} not found")
+
+    # Binary Search (after sorting)
+    roll_numbers.sort()
+    print("Sorted roll numbers:", roll_numbers)
+    pos = binary_search(roll_numbers, target)
+    if pos != -1:
+        print(f"Binary Search: Roll number {target} found at position {pos + 1}")
+    else:
+        print(f"Binary Search: Roll number {target} not found")
+
+    # ----- Part (b): Product Price Sorting -----
+    print("\n===== Product Price Sorting =====")
+    prices = [250, 120, 500, 90, 300]
+    print("Original Prices:", prices)
+
+    # Bubble Sort (Ascending)
+    asc_prices_bubble = bubble_sort_asc(prices.copy())
+    print("After Bubble Sort (Ascending):", asc_prices_bubble)
+
+    # Selection Sort (Descending)
+    desc_prices_selection = selection_sort_desc(prices.copy())
+    print("After Selection Sort (Descending):", desc_prices_selection)
+
+    # Insertion Sort (Ascending)
+    asc_prices_insertion = insertion_sort_asc(prices.copy())
+    print("After Insertion Sort (Ascending):", asc_prices_insertion)

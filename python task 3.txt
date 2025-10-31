@@ -1,0 +1,115 @@
+# Task 3: Importing Python Modules and Using Data Structures
+
+# ------------------------------------------------------------
+# a. Movie Ticket Booking (List)
+# ------------------------------------------------------------
+def movie_ticket_booking():
+    print("\n--- Movie Ticket Booking ---")
+    
+    # List of ticket prices by category
+    ticket_prices = [250, 150, 300]  # [Gold, Silver, Platinum]
+    categories = ["Gold", "Silver", "Platinum"]
+
+    print("Available Ticket Categories:")
+    for i in range(len(categories)):
+        print(f"{i+1}. {categories[i]} - ₹{ticket_prices[i]}")
+
+    # Taking number of tickets for each category
+    gold_tickets = int(input("Enter number of Gold tickets: "))
+    silver_tickets = int(input("Enter number of Silver tickets: "))
+    platinum_tickets = int(input("Enter number of Platinum tickets: "))
+
+    # Calculate total cost
+    total_cost = (gold_tickets * ticket_prices[0] +
+                  silver_tickets * ticket_prices[1] +
+                  platinum_tickets * ticket_prices[2])
+
+    print(f"\nTotal cost of tickets: ₹{total_cost}")
+    print(f"Highest priced ticket: ₹{max(ticket_prices)}")
+    print(f"Lowest priced ticket: ₹{min(ticket_prices)}")
+
+
+# ------------------------------------------------------------
+# b. Employee Performance (Tuple)
+# ------------------------------------------------------------
+def employee_performance():
+    print("\n--- Employee Performance Tracker ---")
+
+    employees = (
+        ("Arun", 85),
+        ("Beena", 90),
+        ("Kiran", 78),
+        ("Deepa", 95),
+        ("Rahul", 82)
+    )
+
+    print("\nEmployee Scores:")
+    for emp in employees:
+        print(f"{emp[0]} - {emp[1]}")
+
+    # Find highest score
+    highest = max(employees, key=lambda x: x[1])
+    print(f"\nTop Performer: {highest[0]} with score {highest[1]}")
+
+    # Display employees who scored more than 80
+    print("\nEmployees scoring more than 80:")
+    for emp in employees:
+        if emp[1] > 80:
+            print(f"{emp[0]} - {emp[1]}")
+
+
+# ------------------------------------------------------------
+# c. Library Book Tracker (Dictionary)
+# ------------------------------------------------------------
+def library_book_tracker():
+    print("\n--- Library Book Tracker ---")
+
+    books = {
+        "Python Basics": "Guido",
+        "AI Fundamentals": "John",
+        "Data Science 101": "Mary"
+    }
+
+    # Add a new book
+    new_book = input("Enter new book name: ")
+    new_author = input("Enter author's name: ")
+    books[new_book] = new_author
+
+    # Search for a book
+    search_book = input("\nEnter book name to find author: ")
+    if search_book in books:
+        print(f"Author of '{search_book}': {books[search_book]}")
+    else:
+        print("Book not found in library.")
+
+    # Display all books alphabetically
+    print("\nAll Books (A–Z):")
+    for book in sorted(books):
+        print(f"{book} - {books[book]}")
+
+
+# ------------------------------------------------------------
+# Main Menu
+# ------------------------------------------------------------
+while True:
+    print("\n===============================")
+    print("   Task 3: Data Structure Menu")
+    print("===============================")
+    print("1. Movie Ticket Booking (List)")
+    print("2. Employee Performance (Tuple)")
+    print("3. Library Book Tracker (Dictionary)")
+    print("4. Exit")
+    
+    choice = input("Enter your choice (1-4): ")
+
+    if choice == '1':
+        movie_ticket_booking()
+    elif choice == '2':
+        employee_performance()
+    elif choice == '3':
+        library_book_tracker()
+    elif choice == '4':
+        print("Exiting program. Goodbye!")
+        break
+    else:
+        print("Invalid choice! Please enter a number between 1 and 4.")

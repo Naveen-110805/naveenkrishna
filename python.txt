@@ -1,0 +1,41 @@
+# Task 1: Running Python Script and Various Expressions
+
+# --- a. Perform Basic Mathematical Computations ---
+print("=== Basic Mathematical Computations ===")
+
+# Taking two price values from the user
+price1 = float(input("Enter first price: "))
+price2 = float(input("Enter second price: "))
+
+# Performing basic arithmetic operations
+print("Addition:", price1 + price2)
+print("Subtraction:", price1 - price2)
+print("Multiplication:", price1 * price2)
+print("Division:", price1 / price2)
+print("Average Price:", (price1 + price2) / 2)
+
+# --- b. Evaluate Relational Expressions ---
+print("\n=== Relational Expressions ===")
+
+# Taking two student scores
+score1 = int(input("Enter Student 1 score: "))
+score2 = int(input("Enter Student 2 score: "))
+
+# Comparing scores
+print("Is Student 1 score greater than Student 2?", score1 > score2)
+print("Are both students’ scores equal?", score1 == score2)
+print("Is Student 1 score less than Student 2?", score1 < score2)
+
+# --- c. Check Logical Conditions Across Multiple Inputs ---
+print("\n=== Logical Conditions ===")
+
+# Candidate qualifying test
+print("Enter marks for three skill tests (out of 100):")
+skill1 = int(input("Test 1: "))
+skill2 = int(input("Test 2: "))
+skill3 = int(input("Test 3: "))
+
+# Logical evaluation: candidate qualifies if all tests >= 50
+qualifies = (skill1 >= 50) and (skill2 >= 50) and (skill3 >= 50)
+
+print("Did the candidate qualify all tests?", qualifies)

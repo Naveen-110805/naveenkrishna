@@ -1,0 +1,108 @@
+import pygame
+import random
+import sys
+
+# Initialize Pygame
+pygame.init()
+
+# -------------------------------
+# Game Window Setup
+# -------------------------------
+WIDTH = 600
+HEIGHT = 400
+window = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("Car Dodging Game")
+
+# Colors
+WHITE = (255, 255, 255)
+BLACK = (0, 0, 0)
+RED = (200, 0, 0)
+BLUE = (0, 100, 255)
+GRAY = (200, 200, 200)
+
+# Clock for controlling frame rate
+clock = pygame.time.Clock()
+
+# -------------------------------
+# Car (Player)
+# -------------------------------
+car_width = 50
+car_height = 80
+car_x = WIDTH // 2 - car_width // 2
+car_y = HEIGHT - car_height - 10
+car_speed = 7
+
+# -------------------------------
+# Obstacle (Enemy)
+# -------------------------------
+obs_width = 50
+obs_height = 80
+obs_x = random.randint(0, WIDTH - obs_width)
+obs_y = -obs_height
+obs_speed = 6
+
+# -------------------------------
+# Font for Text
+# -------------------------------
+font = pygame.font.SysFont(None, 45)
+
+# -------------------------------
+# Display Text Function
+# -------------------------------
+def show_text(text, color, y_offset=0):
+    label = font.render(text, True, color)
+    rect = label.get_rect(center=(WIDTH // 2, HEIGHT // 2 + y_offset))
+    window.blit(label, rect)
+
+# -------------------------------
+# Main Game Loop
+# -------------------------------
+running = True
+game_over = False
+
+while running:
+    window.fill(GRAY)  # background color
+
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            pygame.quit()
+            sys.exit()
+
+    if not game_over:
+        # Get pressed keys
+        keys = pygame.key.get_pressed()
+        if keys[pygame.K_LEFT] and car_x > 0:
+            car_x -= car_speed
+        if keys[pygame.K_RIGHT] and car_x < WIDTH - car_width:
+            car_x += car_speed
+
+        # Move obstacle
+        obs_y += obs_speed
+
+        # Reset obstacle after passing bottom
+        if obs_y > HEIGHT:
+            obs_y = -obs_height
+            obs_x = random.randint(0, WIDTH - obs_width)
+
+        # Draw car and obstacle
+        pygame.draw.rect(window, BLUE, (car_x, car_y, car_width, car_height))
+        pygame.draw.rect(window, RED, (obs_x, obs_y, obs_width, obs_height))
+
+        # Collision detection
+        if (car_x < obs_x + obs_width and
+            car_x + car_width > obs_x and
+            car_y < obs_y + obs_height and
+            car_y + car_height > obs_y):
+            game_over = True
+
+    else:
+        show_text("GAME OVER!", RED)
+        show_text("Press ESC to Exit", BLACK, 50)
+        keys = pygame.key.get_pressed()
+        if keys[pygame.K_ESCAPE]:
+            pygame.quit()
+            sys.exit()
+
+    # Update screen and control frame rate
+    pygame.display.update()
+    clock.tick(30)

@@ -1,0 +1,58 @@
+# Task 9: Implement Exceptions and Exceptional Handling in Python
+
+# -------------------------------
+# Custom Exception Class
+# -------------------------------
+class InvalidAgeError(Exception):
+    """Custom exception for invalid age"""
+    pass
+
+# -------------------------------
+# Function for Division Handling
+# -------------------------------
+def division_operation():
+    try:
+        num1 = float(input("Enter the numerator: "))
+        num2 = float(input("Enter the denominator: "))
+        result = num1 / num2
+        print(f"Result = {result}")
+    except ZeroDivisionError:
+        print("Error: Division by zero is not allowed!")
+    finally:
+        print("Division operation completed (finally block executed).")
+
+# -------------------------------
+# Function for Age Validation
+# -------------------------------
+def validate_age():
+    try:
+        age = int(input("Enter your age: "))
+        if age < 18:
+            raise InvalidAgeError
+        else:
+            print("Eligible to Vote ✅")
+    except InvalidAgeError:
+        print("Error: Age is less than 18. Not eligible to vote.")
+    finally:
+        print("Age validation process completed (finally block executed).")
+
+# -------------------------------
+# Main Menu
+# -------------------------------
+while True:
+    print("\n========== Exception Handling Menu ==========")
+    print("1. Division Error Handling")
+    print("2. Custom Exception for Age Validation")
+    print("3. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 1:
+        division_operation()
+    elif choice == 2:
+        validate_age()
+    elif choice == 3:
+        print("Exiting program. Thank you!")
+        break
+    else:
+        print("Invalid choice! Please try again.")

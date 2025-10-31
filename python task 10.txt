@@ -1,0 +1,58 @@
+import matplotlib.pyplot as plt
+
+# -------------------------------
+# Sample Sales Data (in units)
+# -------------------------------
+months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']
+product_A = [150, 200, 250, 300, 280, 320]
+product_B = [100, 180, 220, 260, 240, 300]
+product_C = [80, 120, 150, 200, 210, 260]
+
+# -------------------------------
+# 1️⃣ Line Chart - Monthly Sales of 3 Products
+# -------------------------------
+plt.figure(figsize=(8, 5))
+plt.plot(months, product_A, marker='o', label='Product A')
+plt.plot(months, product_B, marker='s', label='Product B')
+plt.plot(months, product_C, marker='^', label='Product C')
+
+plt.title("Monthly Sales Performance (Line Chart)")
+plt.xlabel("Months")
+plt.ylabel("Sales (in units)")
+plt.legend()
+plt.grid(True)
+plt.show()
+
+# -------------------------------
+# 2️⃣ Bar Chart - Total Sales Comparison
+# -------------------------------
+total_sales = [
+    sum(product_A),
+    sum(product_B),
+    sum(product_C)
+]
+products = ['Product A', 'Product B', 'Product C']
+
+plt.figure(figsize=(7, 5))
+plt.bar(products, total_sales, color=['skyblue', 'lightgreen', 'salmon'])
+plt.title("Total Sales Comparison (Bar Chart)")
+plt.xlabel("Products")
+plt.ylabel("Total Units Sold")
+plt.grid(axis='y', linestyle='--')
+plt.show()
+
+# -------------------------------
+# 3️⃣ Pie Chart - Market Share in Last Month
+# -------------------------------
+last_month_sales = [product_A[-1], product_B[-1], product_C[-1]]
+
+plt.figure(figsize=(6, 6))
+plt.pie(
+    last_month_sales,
+    labels=products,
+    autopct='%1.1f%%',
+    startangle=120,
+    colors=['lightblue', 'lightgreen', 'pink']
+)
+plt.title("Market Share in Last Month (Pie Chart)")
+plt.show()

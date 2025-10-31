@@ -1,0 +1,138 @@
+# -----------------------------------------
+# Task 6: Implement Various Text File Operations
+# -----------------------------------------
+
+# --------- Part (a): Student Record File Handling ---------
+def create_student_file():
+    """Creates a new file and writes student records."""
+    with open("students.txt", "w") as f:
+        n = int(input("Enter number of students to record: "))
+        for _ in range(n):
+            name = input("Enter student name: ")
+            marks = input("Enter student marks: ")
+            f.write(f"{name},{marks}\n")
+    print("\nFile 'students.txt' created successfully!\n")
+
+
+def read_student_file():
+    """Reads and displays all student records."""
+    try:
+        with open("students.txt", "r") as f:
+            print("\nStudent Records:")
+            data = f.readlines()
+            for line in data:
+                name, marks = line.strip().split(",")
+                print(f"Name: {name}, Marks: {marks}")
+    except FileNotFoundError:
+        print("File not found. Please create the file first.")
+
+
+def append_student_file():
+    """Appends new student data to the file."""
+    try:
+        with open("students.txt", "a") as f:
+            name = input("Enter new student name: ")
+            marks = input("Enter new student marks: ")
+            f.write(f"{name},{marks}\n")
+        print("\nNew record added successfully!\n")
+    except FileNotFoundError:
+        print("File not found. Please create the file first.")
+
+
+def search_student():
+    """Searches for a student by name."""
+    try:
+        name_to_search = input("Enter the student name to search: ")
+        found = False
+        with open("students.txt", "r") as f:
+            for line in f:
+                name, marks = line.strip().split(",")
+                if name.lower() == name_to_search.lower():
+                    print(f"Record Found → Name: {name}, Marks: {marks}")
+                    found = True
+                    break
+        if not found:
+            print("Student not found in the record.")
+    except FileNotFoundError:
+        print("File not found. Please create the file first.")
+
+
+# --------- Part (b): Word Count Analyzer ---------
+def word_count_analyzer():
+    """Reads a text file, counts lines, words, and characters, and stores results in analysis.txt"""
+    try:
+        filename = input("\nEnter the text file name to analyze: ")
+
+        with open(filename, "r") as f:
+            content = f.read()
+
+        lines = content.splitlines()
+        words = content.split()
+        characters = len(content)
+
+        # Word frequency
+        word_freq = {}
+        for word in words:
+            word = word.strip('.,!?()[]{}":;').lower()
+            word_freq[word] = word_freq.get(word, 0) + 1
+
+        print("\n===== File Analysis Result =====")
+        print(f"Number of Lines: {len(lines)}")
+        print(f"Number of Words: {len(words)}")
+        print(f"Number of Characters: {characters}")
+        print("\nWord Frequencies:")
+        for word, freq in word_freq.items():
+            print(f"{word}: {freq}")
+
+        # Save analysis to new file
+        with open("analysis.txt", "w") as out:
+            out.write("===== File Analysis Result =====\n")
+            out.write(f"Number of Lines: {len(lines)}\n")
+            out.write(f"Number of Words: {len(words)}\n")
+            out.write(f"Number of Characters: {characters}\n\n")
+            out.write("Word Frequencies:\n")
+            for word, freq in word_freq.items():
+                out.write(f"{word}: {freq}\n")
+
+        print("\nAnalysis result saved to 'analysis.txt' successfully!")
+
+    except FileNotFoundError:
+        print("File not found. Please check the file name and try again.")
+
+
+# --------- Main Menu ---------
+def main():
+    while True:
+        print("\n==============================")
+        print("     FILE OPERATION MENU")
+        print("==============================")
+        print("1. Create student record file")
+        print("2. Read student records")
+        print("3. Append student record")
+        print("4. Search student by name")
+        print("5. Word Count Analyzer")
+        print("6. Exit")
+        print("==============================")
+
+        choice = input("Enter your choice (1-6): ")
+
+        if choice == "1":
+            create_student_file()
+        elif choice == "2":
+            read_student_file()
+        elif choice == "3":
+            append_student_file()
+        elif choice == "4":
+            search_student()
+        elif choice == "5":
+            word_count_analyzer()
+        elif choice == "6":
+            print("Exiting program... Goodbye!")
+            break
+        else:
+            print("Invalid choice. Please try again.")
+
+
+# --------- Run the Program ---------
+if _name_ == "_main_":
+    main()
